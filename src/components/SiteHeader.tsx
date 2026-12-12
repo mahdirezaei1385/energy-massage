@@ -118,7 +118,7 @@ export function SiteHeader({ darkHero = false }: { darkHero?: boolean }) {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           lightNav
             ? "border-b border-[#E2DDD2] bg-[#F8F6F1]/92 shadow-[0_10px_40px_-18px_rgba(20,38,24,0.22)] backdrop-blur-xl"
-            : "border-b border-white/10 bg-[#142618]/35 backdrop-blur-md"
+            : "border-b border-white/[0.08] bg-[#142618]/25 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[76px] sm:gap-4 sm:px-6 lg:px-8">

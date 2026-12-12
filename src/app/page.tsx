@@ -94,10 +94,39 @@ export default function HomePage() {
         {/* HERO */}
         <section
           id="home"
-          className="grain relative overflow-hidden bg-[#142618] pb-12 pt-[74px] sm:pb-20 sm:pt-[110px] lg:pb-24 lg:pt-[132px]"
+          className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#142618] pb-14 pt-[86px] sm:pb-20 sm:pt-[112px] lg:block lg:min-h-0 lg:pb-24 lg:pt-[132px]"
         >
+          {/* پس‌زمینه اتمسفریک تمام‌صفحه واقعی سالن در موبایل (بدون باکس عکس جداگانه یا بریدگی) */}
           <div
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0 lg:hidden"
+            aria-hidden="true"
+          >
+            <Image
+              src={SITE_IMAGES.salonReal2}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="scale-[1.03] object-cover object-[50%_35%] opacity-[0.34]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(16,32,20,0.80) 0%, rgba(18,35,22,0.44) 26%, rgba(20,38,24,0.88) 62%, #142618 94%)",
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(30rem 20rem at 50% 18%, rgba(194,164,119,0.22), transparent 68%)",
+              }}
+            />
+          </div>
+
+          <div
+            className="absolute inset-0 hidden lg:block"
             style={{
               background:
                 "radial-gradient(60rem 40rem at 85% -10%, rgba(96,117,92,0.35), transparent 60%), radial-gradient(50rem 36rem at -10% 110%, rgba(194,164,119,0.18), transparent 55%), linear-gradient(180deg,#142618 0%,#16291B 55%,#142618 100%)",
@@ -105,65 +134,59 @@ export default function HomePage() {
           />
           <Fern className="pointer-events-none absolute -left-12 top-14 h-[260px] w-auto rotate-[22deg] text-[#60755C]/15 sm:h-[430px]" />
           <Fern className="pointer-events-none absolute -right-16 bottom-10 h-[230px] w-auto -rotate-[18deg] text-[#C2A477]/10 sm:h-[380px]" />
-          <div className="orb pointer-events-none absolute right-[6%] top-[5%] h-44 w-44 rounded-full bg-[#60755C]/25 blur-3xl sm:h-72 sm:w-72" />
+          <div className="orb pointer-events-none absolute right-[6%] top-[5%] hidden h-44 w-44 rounded-full bg-[#60755C]/25 blur-3xl sm:h-72 sm:w-72 lg:block" />
           <div
-            className="orb pointer-events-none absolute bottom-[10%] left-[2%] h-52 w-52 rounded-full bg-[#C2A477]/15 blur-3xl sm:h-80 sm:w-80"
+            className="orb pointer-events-none absolute bottom-[10%] left-[2%] hidden h-52 w-52 rounded-full bg-[#C2A477]/15 blur-3xl sm:h-80 sm:w-80 lg:block"
             style={{ animationDelay: "4s" }}
           />
 
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-5 lg:grid-cols-12 lg:gap-12">
-              {/* قاب کامل و یکپارچه تصویر سالن در بالای صفحه موبایل (بدون نصفه‌افتادن در پایین صفحه) */}
-              <div className="hero-in relative w-full lg:hidden">
-                <div className="relative h-[195px] w-full overflow-hidden rounded-[1.35rem] shadow-[0_22px_50px_-20px_rgba(0,0,0,0.72)] ring-1 ring-[#C2A477]/30 min-[390px]:h-[215px] sm:h-[270px]">
-                  <Image
-                    src={SITE_IMAGES.salonReal2}
-                    alt="فضای واقعی و آرام اتاق ماساژ مرکز انرژی ماساژ در شرق تهران (تهرانپارس)"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 100vw, 600px"
-                    className="object-cover object-[50%_46%]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#142618]/65 via-transparent to-[#142618]/15" />
-                  <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#142618]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#F8F6F1] backdrop-blur-sm">
-                    <Sparkles size={10} className="shrink-0 text-[#C2A477]" />
-                    تهرانپارس (فرجام شرقی) • بخش‌های مجزا
+          <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
+              <div className="text-center lg:col-span-7 lg:text-right">
+                {/* نشان موقعیت و امتیاز رضایت یکپارچه بالای عنوان */}
+                <div className="hero-in flex flex-col items-center gap-2.5 lg:items-start">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C2A477]/35 bg-[#142618]/65 px-3.5 py-1.5 text-[10.5px] font-bold text-[#EFECE4] shadow-sm backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs lg:border-white/15 lg:bg-white/[0.06]">
+                    <Sparkles size={12} className="shrink-0 text-[#C2A477]" />
+                    تهرانپارس (فرجام شرقی) • بخش‌های کاملاً مجزای آقایان و بانوان
                   </span>
-                  <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full border border-[#C2A477]/35 bg-[#142618]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#F8F6F1] backdrop-blur-sm">
-                    <Star
-                      size={10}
-                      className="fill-[#C2A477] text-[#C2A477]"
-                    />
-                    <span dir="ltr" className="ltr-num">
-                      {reviewStats.formatted}
-                    </span>{" "}
-                    از ۵
-                  </span>
-                </div>
-              </div>
 
-              <div className="lg:col-span-7">
-                <span className="hero-in hidden items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold text-[#E9E4D8] backdrop-blur-sm lg:inline-flex">
-                  <Sparkles size={12} className="shrink-0 text-[#C2A477]" />
-                  تهرانپارس (فرجام شرقی) • بخش‌های کاملاً مجزای آقایان و بانوان
-                </span>
+                  <div className="inline-flex items-center gap-2.5 text-[10.5px] font-bold text-[#E9E4D8]/85 lg:hidden">
+                    <span className="inline-flex items-center gap-1">
+                      <Star
+                        size={11}
+                        className="fill-[#C2A477] text-[#C2A477]"
+                      />
+                      <span dir="ltr" className="ltr-num text-[#F8F6F1]">
+                        {reviewStats.formatted}
+                      </span>
+                      <span>از ۵</span>
+                    </span>
+                    <span className="h-3 w-[1px] bg-white/20" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={11} className="text-[#C2A477]" />
+                      همه‌روزه ۱۲:۰۰ تا ۲۴:۰۰
+                    </span>
+                  </div>
+                </div>
+
                 <h1
-                  className="hero-in text-[18.5px] font-black leading-[1.6] text-[#F8F6F1] min-[390px]:text-[20.5px] sm:text-[30px] sm:leading-[1.5] lg:mt-6 lg:text-[31px] xl:text-[39px]"
+                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-[#F8F6F1] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] xl:text-[39px]"
                   style={{ animationDelay: "0.08s" }}
                 >
                   <span className="block">
                     مرکز تخصصی{" "}
-                    <span className="bg-gradient-to-l from-[#C2A477] via-[#E3CDA5] to-[#C2A477] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-l from-[#C2A477] via-[#E8D5B0] to-[#C2A477] bg-clip-text text-transparent">
                       ماساژ شرق تهران
                     </span>
                     ؛
                   </span>
-                  <span className="mt-0.5 block whitespace-nowrap">
+                  <span className="mt-1 block whitespace-nowrap">
                     بازگشت به آرامش عمیق و تعادل بدن
                   </span>
                 </h1>
+
                 <p
-                  className="hero-in mt-2.5 max-w-xl text-[12px] leading-[1.9] text-[#F8F6F1]/80 sm:mt-4 sm:text-[15px] sm:leading-9"
+                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] leading-[2] text-[#F8F6F1]/82 sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0"
                   style={{ animationDelay: "0.16s" }}
                 >
                   <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی
@@ -172,20 +195,20 @@ export default function HomePage() {
                 </p>
 
                 <div
-                  className="hero-in mt-4 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3"
+                  className="hero-in mx-auto mt-6 flex max-w-[340px] flex-col gap-2.5 sm:mt-7 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3 lg:mx-0 lg:justify-start"
                   style={{ animationDelay: "0.24s" }}
                 >
                   <a
                     id="hero-booking-cta"
                     href="#booking"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#C2A477] to-[#D9BE93] px-7 py-3 text-[13px] font-black text-[#142618] shadow-[0_14px_34px_-12px_rgba(194,164,119,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(194,164,119,0.8)] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#C2A477] via-[#DFC69B] to-[#D9BE93] px-7 py-3.5 text-[13.5px] font-black text-[#142618] shadow-[0_16px_38px_-10px_rgba(194,164,119,0.75)] ring-1 ring-[#F8F6F1]/30 transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(194,164,119,0.85)] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
                   >
                     <CalendarDays size={16} />
                     رزرو آنلاین نوبت
                   </a>
                   <a
                     href="#services"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F8F6F1]/25 px-7 py-2.5 text-[12px] font-bold text-[#F8F6F1] transition-all hover:border-[#C2A477]/60 hover:bg-white/10 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#F8F6F1]/25 bg-white/[0.06] px-7 py-3 text-[12.5px] font-bold text-[#F8F6F1] backdrop-blur-sm transition-all hover:border-[#C2A477]/60 hover:bg-white/12 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
                   >
                     مشاهده لیست خدمات و قیمت‌ها
                     <ChevronLeft size={15} />
@@ -193,7 +216,7 @@ export default function HomePage() {
                 </div>
 
                 <p
-                  className="hero-in mt-2.5 flex items-center gap-1.5 text-[10px] text-[#F8F6F1]/65 sm:mt-5 sm:gap-2 sm:text-xs"
+                  className="hero-in mt-3.5 flex items-center justify-center gap-1.5 px-2 text-[9.5px] leading-5 text-[#F8F6F1]/72 min-[390px]:text-[10.5px] sm:mt-5 sm:gap-2 sm:px-0 sm:text-xs lg:justify-start"
                   style={{ animationDelay: "0.32s" }}
                 >
                   <ShieldCheck size={13} className="shrink-0 text-[#C2A477]" />
@@ -243,18 +266,18 @@ export default function HomePage() {
             </div>
 
             <div
-              className="hero-in mt-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md sm:mt-7 sm:gap-3 sm:p-4 lg:mt-14 lg:grid-cols-4 lg:gap-4 lg:p-5"
+              className="hero-in mt-7 grid grid-cols-2 gap-2 rounded-2xl border border-white/12 bg-[#142618]/55 p-2.5 backdrop-blur-md sm:mt-9 sm:gap-3 sm:p-4 lg:mt-14 lg:grid-cols-4 lg:gap-4 lg:bg-white/[0.06] lg:p-5"
               style={{ animationDelay: "0.4s" }}
             >
               {TRUST_BADGES.map((t) => (
                 <div
                   key={t.label}
-                  className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 sm:gap-3 sm:px-2 sm:py-2"
+                  className="flex items-center gap-2 rounded-xl bg-white/[0.04] px-2 py-2 sm:gap-3 sm:bg-transparent sm:px-2 sm:py-2"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C2A477]/15 text-[#C2A477] ring-1 ring-[#C2A477]/30 sm:h-10 sm:w-10">
                     <TrustIcon name={t.icon} size={15} />
                   </span>
-                  <span className="text-[10.5px] font-bold leading-4 text-[#F8F6F1]/90 sm:text-[13px] sm:leading-5">
+                  <span className="text-right text-[10.5px] font-bold leading-4 text-[#F8F6F1]/92 sm:text-[13px] sm:leading-5">
                     {t.label}
                   </span>
                 </div>

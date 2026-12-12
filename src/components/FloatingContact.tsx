@@ -1,28 +1,63 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { PHONES, WHATSAPP_NUMBER } from "@/data/site";
 import { WhatsAppIcon } from "./Icons";
 
 export function FloatingContact() {
+  const pathname = usePathname();
+  const [hiddenOnMobileHero, setHiddenOnMobileHero] = useState(
+    pathname === "/"
+  );
   const [hiddenOnMobileBooking, setHiddenOnMobileBooking] = useState(false);
 
   useEffect(() => {
-    const bookingEl = document.getElementById("booking");
-    if (!bookingEl || typeof IntersectionObserver === "undefined") return;
+    let raf = 0;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          setHiddenOnMobileBooking(en.isIntersecting);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    io.observe(bookingEl);
-    return () => io.disconnect();
-  }, []);
+    const update = () => {
+      raf = 0;
+      // در صفحه اصلی موبایل تا زمانی که در بخش هیرو هستیم، دکمه‌های شناور مخفی می‌مانند
+      if (pathname !== "/") {
+        setHiddenOnMobileHero(false);
+      } else {
+        const heroCta = document.getElementById("hero-booking-cta");
+        if (heroCta) {
+          const rect = heroCta.getBoundingClientRect();
+          setHiddenOnMobileHero(window.scrollY < 160 || rect.bottom > 72);
+        } else {
+          setHiddenOnMobileHero(window.scrollY < 220);
+        }
+      }
+
+      const bookingEl = document.getElementById("booking");
+      if (bookingEl) {
+        const bRect = bookingEl.getBoundingClientRect();
+        setHiddenOnMobileBooking(
+          bRect.top < window.innerHeight * 0.88 && bRect.bottom > 80
+        );
+      } else {
+        setHiddenOnMobileBooking(false);
+      }
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+
+  const hideOnMobile = hiddenOnMobileHero || hiddenOnMobileBooking;
 
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "سلام، از سایت انرژی ماساژ پیام می‌دهم؛ برای مشاوره یا رزرو نوبت ماساژ راهنمایی می‌خواستم."
@@ -31,8 +66,8 @@ export function FloatingContact() {
   return (
     <div
       aria-label="تماس سریع و واتساپ"
-      className={`fixed bottom-4 left-3.5 z-40 flex flex-col items-stretch gap-2 transition-all duration-300 sm:bottom-6 sm:left-6 sm:translate-y-0 sm:opacity-100 sm:pointer-events-auto ${
-        hiddenOnMobileBooking
+      className={`fixed bottom-4 left-3.5 z-40 flex flex-col items-stretch gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:pointer-events-auto lg:bottom-6 lg:left-6 lg:translate-y-0 lg:opacity-100 ${
+        hideOnMobile
           ? "pointer-events-none translate-y-4 opacity-0"
           : "translate-y-0 opacity-100"
       }`}

@@ -96,7 +96,7 @@ export default function HomePage() {
           id="home"
           className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#142618] pb-14 pt-[86px] sm:pb-20 sm:pt-[112px] lg:block lg:min-h-0 lg:pb-24 lg:pt-[132px]"
         >
-          {/* پس‌زمینه اتمسفریک تمام‌صفحه واقعی سالن در موبایل (بدون باکس عکس جداگانه یا بریدگی) */}
+          {/* پس‌زمینه شفاف و گرم واقعی سالن در موبایل با گرادینت سینمایی خوانا برای متن */}
           <div
             className="pointer-events-none absolute inset-0 lg:hidden"
             aria-hidden="true"
@@ -107,20 +107,13 @@ export default function HomePage() {
               fill
               priority
               sizes="100vw"
-              className="scale-[1.03] object-cover object-[50%_35%] opacity-[0.34]"
+              className="object-cover object-[50%_24%] brightness-[0.84] contrast-[1.06] saturate-[1.08]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(16,32,20,0.80) 0%, rgba(18,35,22,0.44) 26%, rgba(20,38,24,0.88) 62%, #142618 94%)",
-              }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(30rem 20rem at 50% 18%, rgba(194,164,119,0.22), transparent 68%)",
+                  "linear-gradient(180deg, rgba(14,28,17,0.72) 0%, rgba(14,28,17,0.18) 22%, rgba(16,32,20,0.48) 46%, rgba(20,38,24,0.88) 72%, #142618 92%)",
               }}
             />
           </div>
@@ -132,8 +125,8 @@ export default function HomePage() {
                 "radial-gradient(60rem 40rem at 85% -10%, rgba(96,117,92,0.35), transparent 60%), radial-gradient(50rem 36rem at -10% 110%, rgba(194,164,119,0.18), transparent 55%), linear-gradient(180deg,#142618 0%,#16291B 55%,#142618 100%)",
             }}
           />
-          <Fern className="pointer-events-none absolute -left-12 top-14 h-[260px] w-auto rotate-[22deg] text-[#60755C]/15 sm:h-[430px]" />
-          <Fern className="pointer-events-none absolute -right-16 bottom-10 h-[230px] w-auto -rotate-[18deg] text-[#C2A477]/10 sm:h-[380px]" />
+          <Fern className="pointer-events-none absolute -left-12 top-14 hidden h-[260px] w-auto rotate-[22deg] text-[#60755C]/15 sm:h-[430px] lg:block" />
+          <Fern className="pointer-events-none absolute -right-16 bottom-10 hidden h-[230px] w-auto -rotate-[18deg] text-[#C2A477]/10 sm:h-[380px] lg:block" />
           <div className="orb pointer-events-none absolute right-[6%] top-[5%] hidden h-44 w-44 rounded-full bg-[#60755C]/25 blur-3xl sm:h-72 sm:w-72 lg:block" />
           <div
             className="orb pointer-events-none absolute bottom-[10%] left-[2%] hidden h-52 w-52 rounded-full bg-[#C2A477]/15 blur-3xl sm:h-80 sm:w-80 lg:block"
@@ -170,7 +163,7 @@ export default function HomePage() {
                 </div>
 
                 <h1
-                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-[#F8F6F1] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] xl:text-[39px]"
+                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-[#F8F6F1] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:drop-shadow-none xl:text-[39px]"
                   style={{ animationDelay: "0.08s" }}
                 >
                   <span className="block">
@@ -186,7 +179,7 @@ export default function HomePage() {
                 </h1>
 
                 <p
-                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] leading-[2] text-[#F8F6F1]/82 sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0"
+                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] leading-[2] text-[#F8F6F1]/92 drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:text-[#F8F6F1]/82 lg:drop-shadow-none"
                   style={{ animationDelay: "0.16s" }}
                 >
                   <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی

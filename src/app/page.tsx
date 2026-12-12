@@ -96,7 +96,7 @@ export default function HomePage() {
           id="home"
           className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#142618] pb-14 pt-[86px] sm:pb-20 sm:pt-[112px] lg:block lg:min-h-0 lg:pb-24 lg:pt-[132px]"
         >
-          {/* پس‌زمینه شفاف و گرم واقعی سالن در موبایل با گرادینت سینمایی خوانا برای متن */}
+          {/* پس‌زمینه شفاف و گرم واقعی سالن در موبایل با کنتراست سینمایی بالا برای خوانایی کامل متن */}
           <div
             className="pointer-events-none absolute inset-0 lg:hidden"
             aria-hidden="true"
@@ -107,13 +107,20 @@ export default function HomePage() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[50%_24%] brightness-[0.84] contrast-[1.06] saturate-[1.08]"
+              className="object-cover object-[50%_24%] brightness-[0.66] contrast-[1.08] saturate-[1.06]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(14,28,17,0.72) 0%, rgba(14,28,17,0.18) 22%, rgba(16,32,20,0.48) 46%, rgba(20,38,24,0.88) 72%, #142618 92%)",
+                  "linear-gradient(180deg, rgba(12,24,15,0.78) 0%, rgba(14,28,17,0.42) 22%, rgba(16,32,20,0.70) 48%, rgba(20,38,24,0.95) 72%, #142618 90%)",
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 92% 44% at 50% 42%, rgba(12,24,15,0.62) 0%, transparent 100%)",
               }}
             />
           </div>
@@ -143,7 +150,7 @@ export default function HomePage() {
                     تهرانپارس (فرجام شرقی) • بخش‌های کاملاً مجزای آقایان و بانوان
                   </span>
 
-                  <div className="inline-flex items-center gap-2.5 text-[10.5px] font-bold text-[#E9E4D8]/85 lg:hidden">
+                  <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#142618]/65 px-3.5 py-1 text-[10.5px] font-bold text-[#F8F6F1] backdrop-blur-md lg:hidden">
                     <span className="inline-flex items-center gap-1">
                       <Star
                         size={11}
@@ -154,7 +161,7 @@ export default function HomePage() {
                       </span>
                       <span>از ۵</span>
                     </span>
-                    <span className="h-3 w-[1px] bg-white/20" aria-hidden="true" />
+                    <span className="h-3 w-[1px] bg-white/25" aria-hidden="true" />
                     <span className="inline-flex items-center gap-1">
                       <Clock size={11} className="text-[#C2A477]" />
                       همه‌روزه ۱۲:۰۰ تا ۲۴:۰۰
@@ -163,12 +170,12 @@ export default function HomePage() {
                 </div>
 
                 <h1
-                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-[#F8F6F1] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:drop-shadow-none xl:text-[39px]"
+                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:text-[#F8F6F1] lg:drop-shadow-none xl:text-[39px]"
                   style={{ animationDelay: "0.08s" }}
                 >
                   <span className="block">
                     مرکز تخصصی{" "}
-                    <span className="bg-gradient-to-l from-[#C2A477] via-[#E8D5B0] to-[#C2A477] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-l from-[#D4B788] via-[#F2E0BC] to-[#D4B788] bg-clip-text text-transparent">
                       ماساژ شرق تهران
                     </span>
                     ؛
@@ -179,7 +186,7 @@ export default function HomePage() {
                 </h1>
 
                 <p
-                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] leading-[2] text-[#F8F6F1]/92 drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:text-[#F8F6F1]/82 lg:drop-shadow-none"
+                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:font-normal lg:text-[#F8F6F1]/82 lg:drop-shadow-none"
                   style={{ animationDelay: "0.16s" }}
                 >
                   <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی
@@ -201,7 +208,7 @@ export default function HomePage() {
                   </a>
                   <a
                     href="#services"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#F8F6F1]/25 bg-white/[0.06] px-7 py-3 text-[12.5px] font-bold text-[#F8F6F1] backdrop-blur-sm transition-all hover:border-[#C2A477]/60 hover:bg-white/12 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#C2A477]/40 bg-[#142618]/75 px-7 py-3 text-[12.5px] font-bold text-[#F8F6F1] backdrop-blur-md transition-all hover:border-[#C2A477]/70 hover:bg-[#1F3825]/85 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px] lg:border-[#F8F6F1]/25 lg:bg-white/[0.06]"
                   >
                     مشاهده لیست خدمات و قیمت‌ها
                     <ChevronLeft size={15} />

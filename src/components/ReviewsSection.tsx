@@ -84,7 +84,7 @@ export function ReviewsSection({
   };
 
   const inputCls =
-    "w-full rounded-xl border border-[#E2DDD2] bg-[#FDFCF9] px-3.5 py-2.5 text-[16px] text-[#162419] outline-none transition placeholder:text-[#526155]/45 focus:border-[#60755C] focus:ring-2 focus:ring-[#60755C]/20 sm:text-[12.5px]";
+    "w-full rounded-xl border border-[#E2DDD2] bg-[#FDFCF9] px-3 py-2 text-[12.5px] text-[#162419] outline-none transition placeholder:text-[11.5px] placeholder:text-[#526155]/50 focus:border-[#60755C] focus:ring-2 focus:ring-[#60755C]/20 sm:px-3.5 sm:py-2.5 sm:text-[13px] sm:placeholder:text-[12px]";
 
   const desktopReviews = showAllDesktop
     ? initialReviews

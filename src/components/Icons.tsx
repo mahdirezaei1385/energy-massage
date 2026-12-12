@@ -17,7 +17,6 @@ import {
   Instagram,
   Layers,
   Leaf,
-  MessageCircle,
   Send,
   Smile,
   Sparkles,
@@ -86,6 +85,32 @@ export function OilPointIcon({
   return <Icon {...props} />;
 }
 
+export function WhatsAppIcon({ size = 18, className = "" }: LucideProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* حباب رسمی واتساپ با دنباله پایین-چپ */}
+      <path d="M12 2.75a9.25 9.25 0 0 0-8.04 13.84L2.8 21.2l4.75-1.13A9.25 9.25 0 1 0 12 2.75Z" />
+      {/* گوشی تلفن داخل آیکون واتساپ */}
+      <path
+        d="M9.45 7.9c-.22-.48-.45-.49-.66-.5h-.56c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.05 3.28 5.06 4.46 2.5.98 3.01.79 3.55.74.54-.05 1.75-.71 2-1.4.24-.69.24-1.28.17-1.4-.07-.12-.27-.2-.57-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.64-1.6-.9-2.18Z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
 function BaleIcon({ size = 18, className = "" }: LucideProps) {
   return (
     <svg
@@ -114,9 +139,11 @@ export function SocialIcon({
   if (id === "bale") {
     return <BaleIcon {...props} />;
   }
+  if (id === "whatsapp") {
+    return <WhatsAppIcon {...props} />;
+  }
   const map = {
     instagram: Instagram,
-    whatsapp: MessageCircle,
     telegram: Send,
   };
   const Icon = map[id];

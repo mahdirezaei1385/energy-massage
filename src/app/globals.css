@@ -26,14 +26,6 @@
     touch-action: manipulation;
   }
 
-  @media (max-width: 640px) {
-    input:focus,
-    textarea:focus,
-    select:focus {
-      font-size: 16px;
-    }
-  }
-
   ::selection {
     background: #c2a477;
     color: #142618;

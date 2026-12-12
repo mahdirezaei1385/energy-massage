@@ -19,6 +19,8 @@ export function SiteHeader({ darkHero = false }: { darkHero?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // در صفحه اصلی تا زمانی که دکمه بزرگ رزرو وسط صفحه در دید است، دکمه رزرو در نوار بالا مخفی می‌ماند
+  const [showHeaderBooking, setShowHeaderBooking] = useState(!darkHero);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,6 +48,34 @@ export function SiteHeader({ darkHero = false }: { darkHero?: boolean }) {
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+
+  // رصد لحظه‌ای دکمه بزرگ «رزرو آنلاین نوبت» در بخش هیرو صفحه اصلی
+  useEffect(() => {
+    if (!darkHero || pathname !== "/") {
+      setShowHeaderBooking(true);
+      return;
+    }
+
+    const heroCta = document.getElementById("hero-booking-cta");
+    if (!heroCta || typeof IntersectionObserver === "undefined") {
+      setShowHeaderBooking(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        // به‌محض خروج دکمه بزرگ رزرو از دید، دکمه با انیمیشن به نوار بالا منتقل می‌شود
+        setShowHeaderBooking(!entry.isIntersecting);
+      },
+      {
+        rootMargin: "-68px 0px 0px 0px",
+        threshold: 0,
+      }
+    );
+    io.observe(heroCta);
+    return () => io.disconnect();
+  }, [darkHero, pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -149,22 +179,34 @@ export function SiteHeader({ darkHero = false }: { darkHero?: boolean }) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-            <Link
-              href="/#booking"
-              className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-l from-[#C2A477] to-[#D9BE93] px-3 text-[10.5px] font-black text-[#142618] shadow-[0_8px_20px_-10px_rgba(194,164,119,0.9)] transition-all hover:-translate-y-0.5 active:scale-[0.96] sm:h-10 sm:gap-2 sm:px-5 sm:text-[13px]"
+            {/* دکمه هوشمند رزرو نوبت: با خروج دکمه بزرگ هیرو از صفحه، با انیمیشن روان به نوار بالا منتقل می‌شود */}
+            <div
+              className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                showHeaderBooking
+                  ? "max-w-[190px] translate-y-0 scale-100 opacity-100"
+                  : "pointer-events-none max-w-0 translate-y-2.5 scale-90 opacity-0"
+              }`}
+              aria-hidden={!showHeaderBooking}
             >
-              <CalendarDays size={13} className="shrink-0" />
-              <span className="sm:hidden">رزرو نوبت</span>
-              <span className="hidden sm:inline">رزرو نوبت آنلاین</span>
-            </Link>
+              <Link
+                href="/#booking"
+                tabIndex={showHeaderBooking ? 0 : -1}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-l from-[#C2A477] to-[#D9BE93] px-3.5 text-[11px] font-black text-[#142618] shadow-[0_8px_22px_-8px_rgba(194,164,119,0.95)] ring-1 ring-[#F8F6F1]/40 transition-all hover:-translate-y-0.5 active:scale-[0.96] sm:h-10 sm:gap-2 sm:px-5 sm:text-[13px]"
+              >
+                <CalendarDays size={13} className="shrink-0" />
+                <span className="sm:hidden">رزرو نوبت</span>
+                <span className="hidden sm:inline">رزرو نوبت آنلاین</span>
+              </Link>
+            </div>
+
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition active:scale-[0.94] sm:h-10 sm:w-10 xl:hidden ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition active:scale-[0.94] sm:h-10 sm:w-10 xl:hidden ${
                 lightNav
-                  ? "border-[#E2DDD2] bg-white/70 text-[#162419]"
+                  ? "border-[#E2DDD2] bg-white/75 text-[#162419]"
                   : "border-white/20 bg-white/5 text-[#F8F6F1]"
               }`}
             >

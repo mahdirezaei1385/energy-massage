@@ -93,7 +93,7 @@ export default function HomePage() {
         {/* HERO */}
         <section
           id="home"
-          className="grain relative overflow-hidden bg-[#142618] pb-14 pt-[84px] sm:pb-24 sm:pt-[122px] lg:pt-[132px]"
+          className="grain relative overflow-hidden bg-[#142618] pb-12 pt-[74px] sm:pb-20 sm:pt-[110px] lg:pb-24 lg:pt-[132px]"
         >
           <div
             className="absolute inset-0"
@@ -111,14 +111,43 @@ export default function HomePage() {
           />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
+            <div className="grid items-center gap-5 lg:grid-cols-12 lg:gap-12">
+              {/* قاب کامل و یکپارچه تصویر سالن در بالای صفحه موبایل (بدون نصفه‌افتادن در پایین صفحه) */}
+              <div className="hero-in relative w-full lg:hidden">
+                <div className="relative h-[195px] w-full overflow-hidden rounded-[1.35rem] shadow-[0_22px_50px_-20px_rgba(0,0,0,0.72)] ring-1 ring-[#C2A477]/30 min-[390px]:h-[215px] sm:h-[270px]">
+                  <Image
+                    src={SITE_IMAGES.salonReal2}
+                    alt="فضای واقعی و آرام اتاق ماساژ مرکز انرژی ماساژ در شرق تهران (تهرانپارس)"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 100vw, 600px"
+                    className="object-cover object-[50%_46%]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#142618]/65 via-transparent to-[#142618]/15" />
+                  <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#142618]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#F8F6F1] backdrop-blur-sm">
+                    <Sparkles size={10} className="shrink-0 text-[#C2A477]" />
+                    تهرانپارس (فرجام شرقی) • بخش‌های مجزا
+                  </span>
+                  <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full border border-[#C2A477]/35 bg-[#142618]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#F8F6F1] backdrop-blur-sm">
+                    <Star
+                      size={10}
+                      className="fill-[#C2A477] text-[#C2A477]"
+                    />
+                    <span dir="ltr" className="ltr-num">
+                      {reviewStats.formatted}
+                    </span>{" "}
+                    از ۵
+                  </span>
+                </div>
+              </div>
+
               <div className="lg:col-span-7">
-                <span className="hero-in inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-bold text-[#E9E4D8] backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-2 sm:text-xs">
+                <span className="hero-in hidden items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold text-[#E9E4D8] backdrop-blur-sm lg:inline-flex">
                   <Sparkles size={12} className="shrink-0 text-[#C2A477]" />
                   تهرانپارس (فرجام شرقی) • بخش‌های کاملاً مجزای آقایان و بانوان
                 </span>
                 <h1
-                  className="hero-in mt-3.5 text-[18.5px] font-black leading-[1.65] text-[#F8F6F1] min-[390px]:text-[20.5px] sm:mt-6 sm:text-[30px] sm:leading-[1.5] lg:text-[31px] xl:text-[39px]"
+                  className="hero-in text-[18.5px] font-black leading-[1.6] text-[#F8F6F1] min-[390px]:text-[20.5px] sm:text-[30px] sm:leading-[1.5] lg:mt-6 lg:text-[31px] xl:text-[39px]"
                   style={{ animationDelay: "0.08s" }}
                 >
                   <span className="block">
@@ -133,29 +162,29 @@ export default function HomePage() {
                   </span>
                 </h1>
                 <p
-                  className="hero-in mt-3 max-w-xl text-[12.5px] leading-[2] text-[#F8F6F1]/80 sm:mt-5 sm:text-[15px] sm:leading-9"
+                  className="hero-in mt-2.5 max-w-xl text-[12px] leading-[1.9] text-[#F8F6F1]/80 sm:mt-4 sm:text-[15px] sm:leading-9"
                   style={{ animationDelay: "0.16s" }}
                 >
-                  <strong>انرژی ماساژ</strong> در تهرانپارس؛ ترکیبی از ۱۰ سال
-                  تجربه تخصصی، ماسورهای دارای مدارک فدراسیون جهانی و
-                  فنی‌وحرفه‌ای، و روغن‌های ۱۰۰٪ طبیعی اختصاصی برای ماساژ درمانی،
-                  ریلکسی، سوئدی، تاکسن‌تراپی، سنگ داغ و فیشیال تخصصی.
+                  <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی
+                  با مدارک بین‌المللی و روغن‌های ۱۰۰٪ طبیعی اختصاصی برای ماساژ
+                  درمانی، ریلکسی، سوئدی، تاکسن‌تراپی، سنگ داغ و فیشیال.
                 </p>
 
                 <div
-                  className="hero-in mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3"
+                  className="hero-in mt-4 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3"
                   style={{ animationDelay: "0.24s" }}
                 >
                   <a
+                    id="hero-booking-cta"
                     href="#booking"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#C2A477] to-[#D9BE93] px-7 py-3.5 text-[13px] font-black text-[#142618] shadow-[0_14px_34px_-12px_rgba(194,164,119,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(194,164,119,0.8)] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#C2A477] to-[#D9BE93] px-7 py-3 text-[13px] font-black text-[#142618] shadow-[0_14px_34px_-12px_rgba(194,164,119,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(194,164,119,0.8)] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
                   >
                     <CalendarDays size={16} />
                     رزرو آنلاین نوبت
                   </a>
                   <a
                     href="#services"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F8F6F1]/25 px-7 py-3 text-[12.5px] font-bold text-[#F8F6F1] transition-all hover:border-[#C2A477]/60 hover:bg-white/10 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F8F6F1]/25 px-7 py-2.5 text-[12px] font-bold text-[#F8F6F1] transition-all hover:border-[#C2A477]/60 hover:bg-white/10 active:scale-[0.98] sm:px-8 sm:py-4 sm:text-[15px]"
                   >
                     مشاهده لیست خدمات و قیمت‌ها
                     <ChevronLeft size={15} />
@@ -163,42 +192,33 @@ export default function HomePage() {
                 </div>
 
                 <p
-                  className="hero-in mt-3.5 flex items-center gap-1.5 text-[10.5px] text-[#F8F6F1]/60 sm:mt-5 sm:gap-2 sm:text-xs"
+                  className="hero-in mt-2.5 flex items-center gap-1.5 text-[10px] text-[#F8F6F1]/65 sm:mt-5 sm:gap-2 sm:text-xs"
                   style={{ animationDelay: "0.32s" }}
                 >
-                  <ShieldCheck size={14} className="shrink-0 text-[#C2A477]" />
+                  <ShieldCheck size={13} className="shrink-0 text-[#C2A477]" />
                   رزرو بدون پیش‌پرداخت؛ تسویه کامل پس از جلسه در سالن انجام
                   می‌شود.
                 </p>
               </div>
 
+              {/* تصویر تمام‌قد عمودی سالن در دسکتاپ */}
               <div
-                className="hero-in relative mx-auto w-full max-w-[265px] sm:max-w-[340px] lg:col-span-5 lg:max-w-[390px]"
+                className="hero-in relative mx-auto hidden w-full max-w-[390px] lg:col-span-5 lg:block"
                 style={{ animationDelay: "0.28s" }}
               >
-                <div className="absolute -inset-3 hidden translate-x-4 translate-y-4 rounded-[2.2rem] border border-[#C2A477]/30 lg:block" />
-                <div className="relative aspect-[2/3] overflow-hidden rounded-[1.5rem] shadow-[0_30px_70px_-28px_rgba(0,0,0,0.78)] ring-1 ring-white/15 lg:rounded-[2rem]">
+                <div className="absolute -inset-3 translate-x-4 translate-y-4 rounded-[2.2rem] border border-[#C2A477]/30" />
+                <div className="relative aspect-[2/3] overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-28px_rgba(0,0,0,0.78)] ring-1 ring-white/15">
                   <Image
                     src={SITE_IMAGES.salonReal}
                     alt="فضای واقعی، آرام و بهداشتی اتاق ماساژ مرکز انرژی ماساژ در شرق تهران (تهرانپارس)"
                     fill
                     priority
-                    sizes="(max-width: 640px) 265px, (max-width: 1024px) 340px, 390px"
+                    sizes="390px"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#142618]/45 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full border border-white/15 bg-[#142618]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#F8F6F1] backdrop-blur-sm lg:hidden">
-                    <Star
-                      size={10}
-                      className="fill-[#C2A477] text-[#C2A477]"
-                    />
-                    <span dir="ltr" className="ltr-num">
-                      {reviewStats.formatted}
-                    </span>{" "}
-                    از ۵ رضایت
-                  </span>
                 </div>
-                <div className="float-slower absolute -right-4 bottom-12 hidden rounded-2xl border border-white/15 bg-[#142618]/88 px-4 py-3 shadow-xl backdrop-blur-md lg:block">
+                <div className="float-slower absolute -right-4 bottom-12 rounded-2xl border border-white/15 bg-[#142618]/88 px-4 py-3 shadow-xl backdrop-blur-md">
                   <span className="flex gap-0.5">
                     {[0, 1, 2, 3, 4].map((i) => (
                       <Star
@@ -222,7 +242,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className="hero-in mt-7 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-white/[0.06] p-2.5 backdrop-blur-md sm:gap-3 sm:p-4 lg:mt-14 lg:grid-cols-4 lg:gap-4 lg:p-5"
+              className="hero-in mt-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md sm:mt-7 sm:gap-3 sm:p-4 lg:mt-14 lg:grid-cols-4 lg:gap-4 lg:p-5"
               style={{ animationDelay: "0.4s" }}
             >
               {TRUST_BADGES.map((t) => (
@@ -423,19 +443,26 @@ export default function HomePage() {
                   ترکیبی از ماسور حرفه‌ای، فضای کاملاً بهداشتی و مجزا برای
                   آقایان و بانوان، روغن ۱۰۰٪ طبیعی و احترام به حریم شخصی شماست.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
                   {[
-                    "۱۰ سال سابقه تخصصی",
-                    "پک بهداشتی یک‌بارمصرف",
-                    "رزرو بدون پیش‌پرداخت",
+                    { title: "۱۰ سال", sub: "سابقه تخصصی" },
+                    { title: "پک بهداشتی", sub: "یک‌بارمصرف" },
+                    { title: "رزرو آنلاین", sub: "بدون پیش‌پرداخت" },
                   ].map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD2] bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#1F3825] shadow-sm sm:text-xs"
+                    <div
+                      key={item.title}
+                      className="flex flex-col items-center justify-center rounded-2xl border border-[#E2DDD2] bg-white px-2 py-3 text-center shadow-sm sm:px-3 sm:py-3.5"
                     >
-                      <ShieldCheck size={13} className="text-[#A9885C]" />
-                      {item}
-                    </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EFECE4] text-[#A9885C] sm:h-8 sm:w-8">
+                        <ShieldCheck size={14} />
+                      </span>
+                      <span className="mt-1.5 text-[11px] font-black leading-4 text-[#1F3825] sm:text-xs">
+                        {item.title}
+                      </span>
+                      <span className="mt-0.5 text-[9.5px] font-bold leading-4 text-[#526155] sm:text-[10.5px]">
+                        {item.sub}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -530,33 +557,33 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* بلوک تمام‌عرض و متقارن دسترسی محله‌های شرق تهران */}
-            <div className="mt-7 rounded-[1.5rem] border border-[#E2DDD2] bg-white p-5 shadow-sm sm:mt-9 sm:rounded-[1.75rem] sm:p-7">
+            {/* بلوک فشرده، متقارن و سئومحور دسترسی محله‌های شرق تهران */}
+            <div className="mt-6 rounded-[1.4rem] border border-[#E2DDD2] bg-white p-3.5 shadow-sm sm:mt-9 sm:rounded-[1.75rem] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-[14.5px] font-extrabold text-[#162419] sm:text-lg">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFECE4] text-[#1F3825]">
-                    <MapPin size={16} className="text-[#A9885C]" />
+                <h3 className="flex items-center gap-1.5 text-[13px] font-extrabold text-[#162419] sm:gap-2 sm:text-lg">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFECE4] text-[#1F3825] sm:h-9 sm:w-9 sm:rounded-xl">
+                    <MapPin size={14} className="text-[#A9885C]" />
                   </span>
-                  دسترسی آسان از تمام محله‌های شرق تهران
+                  دسترسی آسان از شرق تهران
                 </h3>
                 <Link
                   href="/massage-east-tehran"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#EFECE4] px-3.5 py-1.5 text-[11px] font-extrabold text-[#1F3825] transition hover:bg-[#1F3825] hover:text-[#F8F6F1] sm:text-xs"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#EFECE4] px-3 py-1 text-[10px] font-extrabold text-[#1F3825] transition hover:bg-[#1F3825] hover:text-[#F8F6F1] sm:px-3.5 sm:py-1.5 sm:text-xs"
                 >
-                  راهنمای کامل ماساژ شرق تهران
-                  <ArrowLeft size={13} />
+                  راهنمای شرق تهران
+                  <ArrowLeft size={12} />
                 </Link>
               </div>
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 lg:grid-cols-3 lg:gap-3">
                 {EAST_TEHRAN_AREAS.map((area) => (
                   <div
                     key={area.name}
-                    className="rounded-xl border border-[#EFECE4] bg-[#F8F6F1] px-4 py-3 transition hover:border-[#C2A477]/60"
+                    className="rounded-xl border border-[#EFECE4] bg-[#F8F6F1] px-2.5 py-2 transition hover:border-[#C2A477]/60 sm:px-3.5 sm:py-2.5"
                   >
-                    <div className="text-[12.5px] font-extrabold text-[#1F3825]">
+                    <div className="text-[11px] font-extrabold leading-4 text-[#1F3825] sm:text-[12.5px]">
                       {area.name}
                     </div>
-                    <div className="mt-1 text-[11px] leading-6 text-[#526155]">
+                    <div className="mt-0.5 text-[9.5px] leading-[1.6] text-[#526155] sm:mt-1 sm:text-[11px] sm:leading-5">
                       {area.detail}
                     </div>
                   </div>

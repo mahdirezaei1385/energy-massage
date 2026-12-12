@@ -16,7 +16,6 @@ import {
   Leaf,
   Loader2,
   Lock,
-  MessageCircle,
   Plus,
   ShieldCheck,
   Smartphone,
@@ -44,7 +43,7 @@ import {
   toman,
   type BookingDay,
 } from "@/lib/format";
-import { ServiceIcon, Fern } from "./Icons";
+import { ServiceIcon, Fern, WhatsAppIcon } from "./Icons";
 
 interface BookedSlotItem {
   section: SectionId;
@@ -360,7 +359,7 @@ export function BookingSection() {
   };
 
   const inputCls = (err?: string) =>
-    `w-full rounded-xl border bg-[#FDFCF9] py-2.5 pl-4 pr-10 text-[16px] text-[#162419] outline-none transition placeholder:text-[#526155]/45 focus:ring-2 sm:py-3 sm:pr-11 sm:text-[13px] ${
+    `w-full rounded-xl border bg-[#FDFCF9] py-2.5 pl-3.5 pr-9 text-[12.5px] text-[#162419] outline-none transition placeholder:text-[11.5px] placeholder:text-[#526155]/50 focus:ring-2 sm:py-3 sm:pl-4 sm:pr-11 sm:text-[13px] sm:placeholder:text-[12px] ${
       err
         ? "border-[#A8442E] focus:border-[#A8442E] focus:ring-[#A8442E]/15"
         : "border-[#E2DDD2] focus:border-[#60755C] focus:ring-[#60755C]/20"
@@ -516,7 +515,7 @@ export function BookingSection() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1E6B42] px-6 py-3 text-[12.5px] font-extrabold text-white shadow-md transition hover:bg-[#175735] active:scale-[0.98] sm:w-auto sm:text-sm"
                 >
-                  <MessageCircle size={16} />
+                  <WhatsAppIcon size={17} />
                   ارسال تایید به واتساپ پذیرش
                 </a>
                 <button

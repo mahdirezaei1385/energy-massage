@@ -114,28 +114,31 @@ export default function ServicesPage() {
                     </span>
                   </div>
 
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-4 lg:grid-cols-3">
                     {items.map((s) => (
                       <article
                         key={s.id}
-                        className="flex h-full flex-col rounded-2xl border border-[#E2DDD2] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#C2A477] hover:shadow-md"
+                        className="flex h-full flex-col rounded-2xl border border-[#E2DDD2] bg-white p-3 transition hover:-translate-y-0.5 hover:border-[#C2A477] hover:shadow-md sm:p-5"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EFECE4] text-[#1F3825]">
-                            <ServiceIcon name={s.icon} size={20} />
+                        <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFECE4] text-[#1F3825] sm:h-11 sm:w-11 sm:rounded-2xl">
+                            <ServiceIcon
+                              name={s.icon}
+                              className="h-[16px] w-[16px] sm:h-[20px] sm:w-[20px]"
+                            />
                           </span>
-                          <div className="flex flex-wrap justify-end gap-1.5">
+                          <div className="flex flex-col items-end gap-1 sm:flex-row sm:flex-wrap sm:justify-end sm:gap-1.5">
                             {s.tag && (
-                              <span className="rounded-full bg-[#C2A477]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#A9885C]">
+                              <span className="rounded-full bg-[#C2A477]/15 px-2 py-0.5 text-[8.5px] font-extrabold text-[#A9885C] sm:px-2.5 sm:text-[10px]">
                                 {s.tag}
                               </span>
                             )}
                             {s.cat !== "facial" && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#EFECE4] px-2.5 py-0.5 text-[10.5px] font-bold text-[#526155]">
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EFECE4] px-2 py-0.5 text-[9px] font-bold text-[#526155] sm:gap-1 sm:px-2.5 sm:text-[10.5px]">
                                 {s.cat === "extra" ? (
-                                  <Plus size={11} />
+                                  <Plus size={10} />
                                 ) : (
-                                  <Clock size={11} />
+                                  <Clock size={10} />
                                 )}
                                 {s.duration}
                               </span>
@@ -143,7 +146,7 @@ export default function ServicesPage() {
                           </div>
                         </div>
 
-                        <h3 className="mt-3.5 text-[16px] font-extrabold text-[#162419]">
+                        <h3 className="mt-2.5 text-[12.5px] font-extrabold leading-5 text-[#162419] sm:mt-3.5 sm:text-[16px] sm:leading-7">
                           <Link
                             href={`/services/${s.slug}`}
                             className="hover:text-[#60755C]"
@@ -151,40 +154,40 @@ export default function ServicesPage() {
                             {s.name}
                           </Link>
                         </h3>
-                        <p className="mt-1.5 flex-1 text-[12.5px] leading-7 text-[#526155]">
+                        <p className="mt-1 line-clamp-3 flex-1 text-[10px] leading-[1.75] text-[#526155] sm:mt-1.5 sm:line-clamp-none sm:text-[12.5px] sm:leading-7">
                           {s.desc}
                         </p>
 
-                        <div className="mt-4 flex items-end justify-between gap-2 border-t border-[#EFECE4] pt-3.5">
+                        <div className="mt-3 flex flex-col gap-2 border-t border-[#EFECE4] pt-2.5 sm:mt-4 sm:flex-row sm:items-end sm:justify-between sm:pt-3.5">
                           <div>
-                            <div className="text-[10px] text-[#526155]">
+                            <div className="text-[8.5px] text-[#526155] sm:text-[10px]">
                               تعرفه جلسه
                             </div>
-                            <div className="text-[18px] font-black text-[#1F3825]">
+                            <div className="text-[13.5px] font-black text-[#1F3825] sm:text-[18px]">
                               {faNum(s.price)}{" "}
-                              <span className="text-[11px] font-bold text-[#526155]">
+                              <span className="text-[9px] font-bold text-[#526155] sm:text-[11px]">
                                 تومان
                               </span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            <Link
-                              href={`/services/${s.slug}`}
-                              className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-[#E2DDD2] px-3.5 py-2 text-[11.5px] font-bold text-[#526155] hover:border-[#1F3825] hover:text-[#162419]"
-                            >
-                              <Info size={12} />
-                              جزئیات
-                            </Link>
+                          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
                             <Link
                               href={
                                 s.cat === "extra"
                                   ? `/?extra=${s.id}#booking`
                                   : `/?service=${s.id}#booking`
                               }
-                              className="inline-flex min-h-[38px] items-center gap-1 rounded-full bg-[#1F3825] px-4 py-2 text-[11.5px] font-extrabold text-[#F8F6F1] hover:bg-[#142618]"
+                              className="inline-flex min-h-[34px] w-full items-center justify-center gap-1 rounded-full bg-[#1F3825] px-2.5 py-1.5 text-[10.5px] font-extrabold text-[#F8F6F1] hover:bg-[#142618] sm:order-2 sm:min-h-[38px] sm:w-auto sm:px-4 sm:py-2 sm:text-[11.5px]"
                             >
                               رزرو
-                              <ArrowLeft size={12} />
+                              <ArrowLeft size={11} />
+                            </Link>
+                            <Link
+                              href={`/services/${s.slug}`}
+                              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1 rounded-full border border-[#E2DDD2] px-2.5 py-1 text-[10px] font-bold text-[#526155] hover:border-[#1F3825] hover:text-[#162419] sm:order-1 sm:min-h-[38px] sm:w-auto sm:px-3.5 sm:py-2 sm:text-[11.5px]"
+                            >
+                              <Info size={11} />
+                              جزئیات
                             </Link>
                           </div>
                         </div>

@@ -3,13 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AlertTriangle,
   ArrowLeft,
+  Award,
   BookOpen,
   CalendarDays,
   CheckCircle2,
   Clock,
+  FileCheck2,
   Lightbulb,
+  MapPin,
   Phone,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
@@ -48,11 +53,32 @@ export async function generateMetadata({
       type: "article",
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
+      section: article.category,
+      tags: article.keywords,
       title: article.seoTitle,
       description: article.excerpt,
-      images: [{ url: article.image }],
+      images: [{ url: article.image, alt: article.imageAlt }],
     },
   };
+}
+
+function estimateWordCount(article: (typeof ARTICLES)[number]): number {
+  const chunks: string[] = [
+    article.title,
+    article.excerpt,
+    article.quickAnswer.summary,
+    ...article.quickAnswer.keyFacts,
+    ...article.sections.flatMap((s) => [
+      s.heading,
+      ...s.paragraphs,
+      ...(s.bullets || []),
+      ...(s.tip ? [s.tip] : []),
+      ...(s.table ? s.table.rows.flat() : []),
+    ]),
+    ...(article.safetyBox ? article.safetyBox.items : []),
+    ...article.faqs.flatMap((f) => [f.q, f.a]),
+  ];
+  return chunks.join(" ").trim().split(/\s+/).length;
 }
 
 export default async function ArticlePage({
@@ -68,13 +94,26 @@ export default async function ArticlePage({
     .map((s) => SERVICES.find((item) => item.slug === s))
     .filter((s): s is (typeof SERVICES)[number] => Boolean(s));
 
-  const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(
-    0,
-    3
-  );
+  const preferredOther = (article.relatedArticleSlugs || [])
+    .map((s) => ARTICLES.find((a) => a.slug === s))
+    .filter((a): a is (typeof ARTICLES)[number] => Boolean(a));
+
+  const otherArticles =
+    preferredOther.length >= 3
+      ? preferredOther.slice(0, 3)
+      : [
+          ...preferredOther,
+          ...ARTICLES.filter(
+            (a) =>
+              a.slug !== article.slug &&
+              !preferredOther.some((p) => p.slug === a.slug)
+          ),
+        ].slice(0, 3);
+
+  const wordCount = estimateWordCount(article);
 
   const schemas: unknown[] = [
-    buildArticleSchema(article),
+    buildArticleSchema({ ...article, wordCount }),
     buildBreadcrumbSchema([
       { name: "صفحه اصلی", url: "/" },
       { name: "مجله و مقالات", url: "/blog" },
@@ -119,7 +158,7 @@ export default async function ArticlePage({
                   {article.readTime}
                 </span>
                 <span>•</span>
-                <span>به‌روزرسانی: {article.persianDate}</span>
+                <span>به‌روزرسانی علمی: {article.persianDate}</span>
               </div>
 
               <h1 className="mt-3.5 text-[22px] font-black leading-[1.6] text-[#162419] sm:text-[32px] sm:leading-[1.45]">
@@ -129,6 +168,18 @@ export default async function ArticlePage({
               <p className="mt-3 text-[13.5px] leading-8 text-[#526155] sm:text-[15px]">
                 {article.excerpt}
               </p>
+
+              {/* نوار اعتبارسنجی نویسنده (E-E-A-T) */}
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#E2DDD2] bg-white px-4 py-2.5 text-[11px] font-bold text-[#526155]">
+                <span className="inline-flex items-center gap-1.5 text-[#1F3825]">
+                  <Award size={14} className="shrink-0 text-[#A9885C]" />
+                  تحریریه و تیم تخصصی انرژی ماساژ (۱۰ سال سابقه در شرق تهران)
+                </span>
+                <span className="inline-flex items-center gap-1 text-[#60755C]">
+                  <FileCheck2 size={13} className="shrink-0" />
+                  بازنگری‌شده بر اساس اصول ایمنی و منابع معتبر
+                </span>
+              </div>
 
               <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-[1.5rem] ring-1 ring-[#E2DDD2]">
                 <Image
@@ -143,6 +194,7 @@ export default async function ArticlePage({
 
               {/* AI SEARCH (GEO) + HUMAN QUICK ANSWER BOX */}
               <section
+                id="quick-answer"
                 aria-label="پاسخ کوتاه و خلاصه مقاله"
                 className="mt-6 rounded-2xl border-2 border-[#C2A477]/50 bg-[#FBF9F3] p-5 sm:p-6"
               >
@@ -189,6 +241,16 @@ export default async function ArticlePage({
                       </a>
                     </li>
                   ))}
+                  {article.safetyBox && (
+                    <li className="list-decimal">
+                      <a
+                        href="#safety-notes"
+                        className="hover:text-[#1F3825] hover:underline"
+                      >
+                        {article.safetyBox.title}
+                      </a>
+                    </li>
+                  )}
                   {article.faqs.length > 0 && (
                     <li className="list-decimal">
                       <a
@@ -251,7 +313,10 @@ export default async function ArticlePage({
                           <thead className="bg-[#142618] text-[#F8F6F1]">
                             <tr>
                               {sec.table.headers.map((h) => (
-                                <th key={h} className="px-3.5 py-3 font-extrabold">
+                                <th
+                                  key={h}
+                                  className="px-3.5 py-3 font-extrabold"
+                                >
                                   {h}
                                 </th>
                               ))}
@@ -292,6 +357,30 @@ export default async function ArticlePage({
                 ))}
               </div>
 
+              {/* SAFETY & CONTRAINDICATIONS BOX */}
+              {article.safetyBox && (
+                <section
+                  id="safety-notes"
+                  className="mt-10 scroll-mt-24 rounded-2xl border border-[#C2A477]/60 bg-[#FBF9F3] p-5 sm:p-6"
+                >
+                  <h2 className="flex items-center gap-2 text-[16.5px] font-black text-[#162419] sm:text-[19px]">
+                    <AlertTriangle
+                      size={18}
+                      className="shrink-0 text-[#A9885C]"
+                    />
+                    {article.safetyBox.title}
+                  </h2>
+                  <ul className="mt-3 space-y-2 text-[12.5px] leading-7 text-[#3B483E] sm:text-[13.5px]">
+                    {article.safetyBox.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A9885C]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {/* ARTICLE FAQS */}
               {article.faqs.length > 0 && (
                 <section id="article-faq" className="mt-10 scroll-mt-24">
@@ -303,6 +392,43 @@ export default async function ArticlePage({
                   </div>
                 </section>
               )}
+
+              {/* SCIENTIFIC SOURCES & DISCLAIMER (E-E-A-T + GEO) */}
+              <section
+                aria-label="منابع علمی و نکته پزشکی"
+                className="mt-10 rounded-2xl border border-[#E2DDD2] bg-white p-5"
+              >
+                {article.sources.length > 0 && (
+                  <div>
+                    <h2 className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#162419]">
+                      <FileCheck2 size={15} className="text-[#60755C]" />
+                      منابع علمی و مراجع مورد استناد
+                    </h2>
+                    <ul className="mt-2.5 space-y-1.5 text-[11.5px] leading-6 text-[#526155] sm:text-[12px]">
+                      {article.sources.map((src) => (
+                        <li key={src.label}>
+                          <strong className="text-[#1F3825]">
+                            {src.label}:
+                          </strong>{" "}
+                          {src.detail}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <p className="mt-3.5 flex items-start gap-2 border-t border-[#EFECE4] pt-3.5 text-[11px] leading-6 text-[#526155]">
+                  <ShieldCheck
+                    size={14}
+                    className="mt-0.5 shrink-0 text-[#60755C]"
+                  />
+                  <span>
+                    <strong>توضیح علمی:</strong> مطالب مجله انرژی ماساژ جهت
+                    آگاهی‌رسانی تخصصی تدوین شده و جایگزین معاینه یا تجویز پزشک
+                    متخصص نیست. در صورت داشتن بیماری زمینه‌ای، دیسک حاد یا
+                    بارداری، پیش از رزرو با پزشک خود و مشاوران ما مشورت کنید.
+                  </span>
+                </p>
+              </section>
 
               {/* INLINE CTA */}
               <div className="grain mt-10 overflow-hidden rounded-[1.5rem] bg-[#142618] p-6 text-[#F8F6F1] sm:p-8">
@@ -320,6 +446,13 @@ export default async function ArticlePage({
                   >
                     <CalendarDays size={15} />
                     رزرو آنلاین نوبت
+                  </Link>
+                  <Link
+                    href="/massage-east-tehran"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C2A477]/45 px-5 py-3 text-[12.5px] font-bold text-[#E3CDA5] hover:bg-white/10"
+                  >
+                    <MapPin size={14} />
+                    ماساژ شرق تهران
                   </Link>
                   <a
                     href={`tel:${PHONES[0].tel}`}
@@ -353,9 +486,11 @@ export default async function ArticlePage({
                           <span className="text-[13px] font-extrabold text-[#162419]">
                             {s.name}
                           </span>
-                          <span className="text-[10.5px] font-bold text-[#60755C]">
-                            {s.duration}
-                          </span>
+                          {s.cat !== "facial" && (
+                            <span className="text-[10.5px] font-bold text-[#60755C]">
+                              {s.duration}
+                            </span>
+                          )}
                         </div>
                         <div className="mt-1.5 flex items-center justify-between">
                           <span className="text-[13px] font-black text-[#1F3825]">

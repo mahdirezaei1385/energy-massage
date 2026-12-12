@@ -177,10 +177,13 @@ export function buildArticleSchema(article: {
   updatedAt: string;
   category: string;
   keywords: string[];
+  readMinutes?: number;
+  wordCount?: number;
+  sources?: { label: string; detail: string }[];
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
     image: `${SITE_URL}${article.image}`,
@@ -189,15 +192,34 @@ export function buildArticleSchema(article: {
     inLanguage: "fa-IR",
     articleSection: article.category,
     keywords: article.keywords.join("، "),
+    ...(article.readMinutes ? { timeRequired: `PT${article.readMinutes}M` } : {}),
+    ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+    about: [
+      { "@type": "Thing", name: "ماساژ شرق تهران" },
+      { "@type": "Thing", name: article.category },
+    ],
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#quick-answer"],
+    },
+    ...(article.sources?.length
+      ? {
+          citation: article.sources.map((s) => `${s.label} — ${s.detail}`),
+        }
+      : {}),
     author: {
       "@type": "Organization",
-      name: "تیم تخصصی انرژی ماساژ",
+      name: "تیم تخصصی انرژی ماساژ (دارای مدارک فدراسیون جهانی و فنی‌وحرفه‌ای)",
       url: SITE_URL,
     },
     publisher: {
       "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
       name: SITE.brandFullFa,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}${SITE_IMAGES.logoCustom || SITE_IMAGES.salonReal}`,
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",

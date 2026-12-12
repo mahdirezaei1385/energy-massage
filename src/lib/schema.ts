@@ -23,8 +23,11 @@ export function buildLocalBusinessSchema() {
     url: SITE_URL,
     image: [
       `${SITE_URL}${SITE_IMAGES.salonReal}`,
-      `${SITE_URL}${SITE_IMAGES.signatureOils}`,
+      `${SITE_URL}${SITE_IMAGES.spaLounge}`,
+      `${SITE_URL}${SITE_IMAGES.tokSen}`,
       `${SITE_URL}${SITE_IMAGES.hotStones}`,
+      `${SITE_URL}${SITE_IMAGES.heroSanctuary}`,
+      `${SITE_URL}${SITE_IMAGES.signatureOils}`,
     ],
     telephone: PHONES[0].tel,
     priceRange: "300,000 - 2,950,000 IRR (Toman)",

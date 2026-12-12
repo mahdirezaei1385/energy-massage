@@ -41,19 +41,47 @@ export const SITE = {
 } as const;
 
 /**
- * مسیر تصاویر سایت — لوگوی واقعی و عکس واقعی اتاق سالن بهینه‌سازی و جایگذاری شده‌اند.
+ * مسیر تصاویر سایت — تصاویر واقعی سالن، پذیرش، روغن‌ها و تجهیزات بهینه‌سازی و جایگذاری شده‌اند.
  */
 export const SITE_IMAGES = {
   logoCustom: "/images/logo.webp" as string | null,
   salonReal: "/images/salon-real.jpg",
   salonReal2: "/images/salon-real-2.jpg",
-  heroSanctuary: "/images/hero-sanctuary.jpg",
+  heroSanctuary: "/images/relax-room-real.jpg",
   signatureOils: "/images/signature-oils.jpg",
-  hotStones: "/images/hot-stones.jpg",
+  hotStones: "/images/hot-stones-real.jpg",
   facialCare: "/images/facial-care.jpg",
-  tokSen: "/images/tok-sen-therapy.jpg",
-  spaLounge: "/images/spa-lounge.jpg",
+  tokSen: "/images/tok-sen-real.jpg",
+  spaLounge: "/images/reception-real.jpg",
+  cuppingReal: "/images/cupping-real.jpg",
 } as const;
+
+export const SALON_GALLERY = [
+  {
+    src: SITE_IMAGES.spaLounge,
+    title: "پذیرش و لابی آرام",
+    sub: "تهرانپارس، فرجام شرقی",
+    alt: "پذیرش و لابی واقعی مرکز تخصصی انرژی ماساژ در تهرانپارس شرق تهران",
+  },
+  {
+    src: SITE_IMAGES.tokSen,
+    title: "اتاق آرامش و تاکسن‌تراپی",
+    sub: "نورپردازی شمع و ابزار چوبی اصیل",
+    alt: "فضای واقعی اتاق شمع‌کاری شده و ابزار چوبی تاکسن‌تراپی در مرکز انرژی ماساژ",
+  },
+  {
+    src: SITE_IMAGES.heroSanctuary,
+    title: "اتاق ریلکسی و تجهیزات",
+    sub: "حوله ضدعفونی و روغن طبیعی",
+    alt: "اتاق واقعی ماساژ ریلکسی با حوله‌های تمیز و تجهیزات تخصصی در انرژی ماساژ شرق تهران",
+  },
+  {
+    src: SITE_IMAGES.cuppingReal,
+    title: "بادکش درمانی گرم و سرد",
+    sub: "با لیوان‌های شیشه‌ای استاندارد",
+    alt: "اجرای واقعی بادکش گرم شیشه‌ای در اتاق شمع‌کاری شده مرکز انرژی ماساژ",
+  },
+] as const;
 
 export interface PhoneItem {
   tel: string;

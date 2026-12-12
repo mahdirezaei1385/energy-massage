@@ -18,6 +18,7 @@ import {
   EAST_TEHRAN_AREAS,
   MAP_APPS,
   PHONES,
+  SALON_GALLERY,
   SITE,
   SITE_IMAGES,
 } from "@/data/site";
@@ -225,6 +226,45 @@ export default function EastTehranPage() {
                 ماساژ دیپ‌تیشو، درمانی، ریکاوری ورزشی، گان ماساژ، گراستون،
                 بادکش گرم و سرد و فیشیال پوست آقایان هستند.
               </p>
+            </div>
+          </section>
+
+          {/* REAL SALON GALLERY */}
+          <section className="mt-9">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[18px] font-black text-[#162419] sm:text-[22px]">
+                فضای واقعی پذیرش و اتاق‌های انرژی ماساژ در تهرانپارس
+              </h2>
+              <span className="text-[11px] font-bold text-[#60755C]">
+                محیط آرام، بهداشتی و کاملاً مجزا
+              </span>
+            </div>
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+              {SALON_GALLERY.map((item) => (
+                <figure
+                  key={item.src}
+                  className="group relative overflow-hidden rounded-2xl border border-[#E2DDD2] bg-[#142618] shadow-sm"
+                >
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 1024px) 48vw, 24vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#142618]/85 via-[#142618]/15 to-transparent" />
+                    <figcaption className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3">
+                      <div className="text-[11px] font-extrabold leading-4 text-[#F8F6F1] sm:text-[12.5px]">
+                        {item.title}
+                      </div>
+                      <div className="mt-0.5 text-[9.5px] text-[#E9E4D8]/80 sm:text-[10.5px]">
+                        {item.sub}
+                      </div>
+                    </figcaption>
+                  </div>
+                </figure>
+              ))}
             </div>
           </section>
 

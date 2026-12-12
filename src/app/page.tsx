@@ -26,6 +26,7 @@ import {
   EAST_TEHRAN_AREAS,
   MAP_APPS,
   PHONES,
+  SALON_GALLERY,
   SITE,
   SITE_IMAGES,
   TRUST_BADGES,
@@ -629,7 +630,7 @@ export default function HomePage() {
                 <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl ring-1 ring-[#E2DDD2] sm:mt-6 sm:rounded-2xl lg:mt-6 lg:aspect-auto lg:min-h-[190px] lg:flex-1">
                   <Image
                     src={SITE_IMAGES.hotStones}
-                    alt="سنگ‌های بازالت داغ و حوله‌های ضدعفونی‌شده در مرکز انرژی ماساژ"
+                    alt="اجرای واقعی ماساژ سنگ داغ بازالت در فضای شمع‌کاری شده مرکز انرژی ماساژ شرق تهران"
                     fill
                     sizes="(max-width: 1024px) 100vw, 360px"
                     className="object-cover"
@@ -698,6 +699,46 @@ export default function HomePage() {
                     حفظ کامل حریم خصوصی و پک بهداشتی یک‌بارمصرف
                   </span>
                 </div>
+              </div>
+            </div>
+
+            {/* نوار فشرده و متقارن تصاویر واقعی سالن (Lazy-loaded بدون تاثیر روی سرعت اولیه) */}
+            <div className="mt-6 sm:mt-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#162419] sm:text-base">
+                  <Sparkles size={14} className="text-[#A9885C]" />
+                  نگاهی به فضای واقعی انرژی ماساژ
+                </h3>
+                <span className="text-[10.5px] font-bold text-[#60755C] sm:text-xs">
+                  عکس‌های واقعی از پذیرش و اتاق‌های سالن تهرانپارس
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+                {SALON_GALLERY.map((item) => (
+                  <figure
+                    key={item.src}
+                    className="group relative overflow-hidden rounded-2xl border border-[#E2DDD2] bg-[#142618] shadow-sm"
+                  >
+                    <div className="relative aspect-[16/10] w-full">
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 1024px) 48vw, 24vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#142618]/85 via-[#142618]/15 to-transparent" />
+                      <figcaption className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3">
+                        <div className="text-[11px] font-extrabold leading-4 text-[#F8F6F1] sm:text-[12.5px]">
+                          {item.title}
+                        </div>
+                        <div className="mt-0.5 text-[9.5px] text-[#E9E4D8]/80 sm:text-[10.5px]">
+                          {item.sub}
+                        </div>
+                      </figcaption>
+                    </div>
+                  </figure>
+                ))}
               </div>
             </div>
           </div>

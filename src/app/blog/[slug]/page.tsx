@@ -158,7 +158,10 @@ export default async function ArticlePage({
                   {article.readTime}
                 </span>
                 <span>•</span>
-                <span>به‌روزرسانی علمی: {article.persianDate}</span>
+                <span>
+                  به‌روزرسانی علمی:{" "}
+                  <time dateTime={article.updatedAt}>{article.persianDate}</time>
+                </span>
               </div>
 
               <h1 className="mt-3.5 text-[22px] font-black leading-[1.6] text-[#162419] sm:text-[32px] sm:leading-[1.45]">

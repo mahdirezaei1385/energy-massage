@@ -55,6 +55,7 @@ export const SITE_IMAGES = {
   spaLounge: "/images/reception-real.jpg",
   cuppingReal: "/images/cupping-real.jpg",
   swedishReal: "/images/swedish-massage-real.jpg",
+  naturalOilsArticle: "/images/natural-oils-article.jpg",
 } as const;
 
 export const SALON_GALLERY = [

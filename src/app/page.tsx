@@ -105,13 +105,13 @@ export default function HomePage() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[50%_24%]"
+              className="object-cover object-[50%_30%]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 92% 46% at 50% 42%, rgba(12,24,15,0.68) 0%, rgba(12,24,15,0.18) 100%), linear-gradient(180deg, rgba(12,24,15,0.82) 0%, rgba(14,28,17,0.52) 22%, rgba(16,32,20,0.78) 48%, rgba(20,38,24,0.96) 72%, #142618 90%)",
+                  "linear-gradient(180deg, rgba(12,24,15,0.68) 0%, rgba(14,28,17,0.18) 24%, rgba(14,28,17,0.28) 48%, rgba(18,35,22,0.88) 72%, #142618 92%)",
               }}
             />
           </div>
@@ -160,24 +160,26 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <h1
-                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:text-[#F8F6F1] lg:[text-shadow:none] xl:text-[39px]"
-                  style={{ animationDelay: "0.08s" }}
-                >
-                  <span className="block">
-                    مرکز تخصصی{" "}
-                    <span className="text-[#E5CCA0] [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] lg:bg-gradient-to-l lg:from-[#D4B788] lg:via-[#F2E0BC] lg:to-[#D4B788] lg:bg-clip-text lg:text-transparent lg:[text-shadow:none]">
-                      ماساژ شرق تهران
+                <div className="my-6 inline-block rounded-3xl bg-[#102014]/52 px-4 py-3 backdrop-blur-[3px] sm:my-7 lg:my-0 lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+                  <h1
+                    className="hero-in text-[20px] font-black leading-[1.68] text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] min-[390px]:text-[22px] sm:text-[31px] sm:leading-[1.52] lg:mt-6 lg:text-[31px] lg:text-[#F8F6F1] lg:[text-shadow:none] xl:text-[39px]"
+                    style={{ animationDelay: "0.08s" }}
+                  >
+                    <span className="block">
+                      مرکز تخصصی{" "}
+                      <span className="text-[#E5CCA0] [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] lg:bg-gradient-to-l lg:from-[#D4B788] lg:via-[#F2E0BC] lg:to-[#D4B788] lg:bg-clip-text lg:text-transparent lg:[text-shadow:none]">
+                        ماساژ شرق تهران
+                      </span>
+                      ؛
                     </span>
-                    ؛
-                  </span>
-                  <span className="mt-1 block whitespace-nowrap">
-                    بازگشت به آرامش عمیق و تعادل بدن
-                  </span>
-                </h1>
+                    <span className="mt-1 block whitespace-nowrap">
+                      بازگشت به آرامش عمیق و تعادل بدن
+                    </span>
+                  </h1>
+                </div>
 
                 <p
-                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:font-normal lg:text-[#F8F6F1]/82 lg:[text-shadow:none]"
+                  className="hero-in mx-auto mt-3.5 hidden max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:block lg:font-normal lg:text-[#F8F6F1]/82 lg:[text-shadow:none]"
                   style={{ animationDelay: "0.16s" }}
                 >
                   <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی

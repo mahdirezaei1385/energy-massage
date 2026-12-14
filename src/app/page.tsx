@@ -178,15 +178,6 @@ export default function HomePage() {
                   </h1>
                 </div>
 
-                <p
-                  className="hero-in mx-auto mt-3.5 hidden max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:block lg:font-normal lg:text-[#F8F6F1]/82 lg:[text-shadow:none]"
-                  style={{ animationDelay: "0.16s" }}
-                >
-                  <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی
-                  با مدارک بین‌المللی و روغن‌های ۱۰۰٪ طبیعی اختصاصی برای ماساژ
-                  درمانی، ریلکسی، سوئدی، تاکسن‌تراپی، سنگ داغ و فیشیال.
-                </p>
-
                 <div
                   className="hero-in mx-auto mt-6 flex max-w-[340px] flex-col gap-2.5 sm:mt-7 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3 lg:mx-0 lg:justify-start"
                   style={{ animationDelay: "0.24s" }}

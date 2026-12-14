@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Award,
   CalendarDays,
   ChevronLeft,
   Clock,
@@ -22,7 +21,6 @@ import {
 } from "lucide-react";
 import {
   ACTIVE_SOCIALS,
-  CREDENTIALS,
   EAST_TEHRAN_AREAS,
   MAP_APPS,
   PHONES,
@@ -96,9 +94,9 @@ export default function HomePage() {
           id="home"
           className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#142618] pb-14 pt-[86px] sm:pb-20 sm:pt-[112px] lg:block lg:min-h-0 lg:pb-24 lg:pt-[132px]"
         >
-          {/* پس‌زمینه شفاف و گرم واقعی سالن در موبایل با کنتراست سینمایی بالا برای خوانایی کامل متن */}
+          {/* پس‌زمینه واقعی سالن در موبایل بدون فیلتر CSS روی تصویر (سازگار ۱۰۰٪ با سافاری iOS و تمام مرورگرها) */}
           <div
-            className="pointer-events-none absolute inset-0 lg:hidden"
+            className="pointer-events-none absolute inset-0 z-0 bg-[#142618] lg:hidden"
             aria-hidden="true"
           >
             <Image
@@ -107,40 +105,33 @@ export default function HomePage() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[50%_24%] brightness-[0.66] contrast-[1.08] saturate-[1.06]"
+              className="object-cover object-[50%_24%]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(12,24,15,0.78) 0%, rgba(14,28,17,0.42) 22%, rgba(16,32,20,0.70) 48%, rgba(20,38,24,0.95) 72%, #142618 90%)",
-              }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 92% 44% at 50% 42%, rgba(12,24,15,0.62) 0%, transparent 100%)",
+                  "radial-gradient(ellipse 92% 46% at 50% 42%, rgba(12,24,15,0.68) 0%, rgba(12,24,15,0.18) 100%), linear-gradient(180deg, rgba(12,24,15,0.82) 0%, rgba(14,28,17,0.52) 22%, rgba(16,32,20,0.78) 48%, rgba(20,38,24,0.96) 72%, #142618 90%)",
               }}
             />
           </div>
 
           <div
-            className="absolute inset-0 hidden lg:block"
+            className="absolute inset-0 z-0 hidden lg:block"
             style={{
               background:
                 "radial-gradient(60rem 40rem at 85% -10%, rgba(96,117,92,0.35), transparent 60%), radial-gradient(50rem 36rem at -10% 110%, rgba(194,164,119,0.18), transparent 55%), linear-gradient(180deg,#142618 0%,#16291B 55%,#142618 100%)",
             }}
           />
-          <Fern className="pointer-events-none absolute -left-12 top-14 hidden h-[260px] w-auto rotate-[22deg] text-[#60755C]/15 sm:h-[430px] lg:block" />
-          <Fern className="pointer-events-none absolute -right-16 bottom-10 hidden h-[230px] w-auto -rotate-[18deg] text-[#C2A477]/10 sm:h-[380px] lg:block" />
-          <div className="orb pointer-events-none absolute right-[6%] top-[5%] hidden h-44 w-44 rounded-full bg-[#60755C]/25 blur-3xl sm:h-72 sm:w-72 lg:block" />
+          <Fern className="pointer-events-none absolute -left-12 top-14 z-0 hidden h-[260px] w-auto rotate-[22deg] text-[#60755C]/15 sm:h-[430px] lg:block" />
+          <Fern className="pointer-events-none absolute -right-16 bottom-10 z-0 hidden h-[230px] w-auto -rotate-[18deg] text-[#C2A477]/10 sm:h-[380px] lg:block" />
+          <div className="orb pointer-events-none absolute right-[6%] top-[5%] z-0 hidden h-44 w-44 rounded-full bg-[#60755C]/25 blur-3xl sm:h-72 sm:w-72 lg:block" />
           <div
-            className="orb pointer-events-none absolute bottom-[10%] left-[2%] hidden h-52 w-52 rounded-full bg-[#C2A477]/15 blur-3xl sm:h-80 sm:w-80 lg:block"
+            className="orb pointer-events-none absolute bottom-[10%] left-[2%] z-0 hidden h-52 w-52 rounded-full bg-[#C2A477]/15 blur-3xl sm:h-80 sm:w-80 lg:block"
             style={{ animationDelay: "4s" }}
           />
 
-          <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
               <div className="text-center lg:col-span-7 lg:text-right">
                 {/* نشان موقعیت و امتیاز رضایت یکپارچه بالای عنوان */}
@@ -170,12 +161,12 @@ export default function HomePage() {
                 </div>
 
                 <h1
-                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:text-[#F8F6F1] lg:drop-shadow-none xl:text-[39px]"
+                  className="hero-in mt-5 text-[20px] font-black leading-[1.68] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] min-[390px]:text-[22px] sm:mt-6 sm:text-[31px] sm:leading-[1.52] lg:text-[31px] lg:text-[#F8F6F1] lg:[text-shadow:none] xl:text-[39px]"
                   style={{ animationDelay: "0.08s" }}
                 >
                   <span className="block">
                     مرکز تخصصی{" "}
-                    <span className="bg-gradient-to-l from-[#D4B788] via-[#F2E0BC] to-[#D4B788] bg-clip-text text-transparent">
+                    <span className="text-[#E5CCA0] [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] lg:bg-gradient-to-l lg:from-[#D4B788] lg:via-[#F2E0BC] lg:to-[#D4B788] lg:bg-clip-text lg:text-transparent lg:[text-shadow:none]">
                       ماساژ شرق تهران
                     </span>
                     ؛
@@ -186,7 +177,7 @@ export default function HomePage() {
                 </h1>
 
                 <p
-                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:font-normal lg:text-[#F8F6F1]/82 lg:drop-shadow-none"
+                  className="hero-in mx-auto mt-3.5 max-w-[350px] text-[12.5px] font-medium leading-[2] text-[#F8F6F1] [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:mt-4 sm:max-w-xl sm:text-[15px] sm:leading-9 lg:mx-0 lg:font-normal lg:text-[#F8F6F1]/82 lg:[text-shadow:none]"
                   style={{ animationDelay: "0.16s" }}
                 >
                   <strong>انرژی ماساژ</strong> در تهرانپارس؛ ۱۰ سال تجربه تخصصی
@@ -351,12 +342,6 @@ export default function HomePage() {
                   <span className="text-[#A9885C]">برند اختصاصی</span> انرژی
                   ماساژ
                 </h2>
-                <p className="mt-2.5 text-[12.5px] leading-[2] text-[#526155] sm:mt-4 sm:text-[15px] sm:leading-8">
-                  در انرژی ماساژ، روغن فقط یک ابزار نیست؛ بخشی از درمان است.
-                  روغن‌های ما به‌صورت اختصاصی، در دسته‌های کوچک و با روش پرس سرد
-                  تهیه می‌شوند تا عطر، لطافت و خواص گیاه دست‌نخورده باقی بماند و
-                  هر جلسه با روغن گرم و متناسب با پوست شما آغاز شود.
-                </p>
 
                 <div className="mt-5 space-y-3.5 sm:mt-6 sm:space-y-4">
                   {OIL_POINTS.map((p) => (
@@ -616,8 +601,8 @@ export default function HomePage() {
             </div>
 
             {/* BENTO TRUST GRID */}
-            <div className="mt-7 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-              <div className="flex h-full flex-col rounded-[1.5rem] border border-[#E2DDD2] bg-white p-5 sm:rounded-[1.75rem] sm:p-7 md:col-span-2 lg:col-span-1 lg:row-span-2">
+            <div className="mt-7 grid gap-4 sm:mt-9 sm:gap-5 lg:grid-cols-12 lg:items-stretch">
+              <div className="flex h-full flex-col rounded-[1.5rem] border border-[#E2DDD2] bg-white p-5 sm:rounded-[1.75rem] sm:p-7 lg:col-span-6">
                 <span className="text-[10.5px] font-bold text-[#A9885C] sm:text-xs">
                   تجربه درخشان در شرق تهران
                 </span>
@@ -650,77 +635,60 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl ring-1 ring-[#E2DDD2] sm:mt-6 sm:rounded-2xl lg:mt-6 lg:aspect-auto lg:min-h-[190px] lg:flex-1">
+                <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl ring-1 ring-[#E2DDD2] sm:mt-6 sm:rounded-2xl lg:flex-1 lg:min-h-[190px]">
                   <Image
                     src={SITE_IMAGES.hotStones}
                     alt="اجرای واقعی ماساژ سنگ داغ بازالت در فضای شمع‌کاری شده مرکز انرژی ماساژ شرق تهران"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 360px"
+                    sizes="(max-width: 1024px) 100vw, 560px"
                     className="object-cover"
                   />
                 </div>
               </div>
 
-              <div className="h-full rounded-[1.5rem] border border-[#E2DDD2] bg-white p-5 sm:rounded-[1.75rem] sm:p-7 md:col-span-2">
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFECE4] text-[#1F3825] sm:h-11 sm:w-11 sm:rounded-2xl">
-                    <Award size={18} />
-                  </span>
-                  <h3 className="text-[15px] font-extrabold text-[#162419] sm:text-lg">
-                    تیم مجرب با مدارک رسمی و بین‌المللی
-                  </h3>
-                </div>
-                <p className="mt-2.5 text-[12px] leading-[1.95] text-[#526155] sm:mt-3 sm:text-[13px] sm:leading-7">
-                  ماسورهای انرژی ماساژ آموزش‌دیده، دارای مدارک رسمی معتبر و
-                  آشنا به آناتومی عضلات هستند و تکنیک‌های استاندارد روز دنیا را
-                  با دقت اجرا می‌کنند.
-                </p>
-                <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
-                  {CREDENTIALS.map((c) => (
-                    <div
-                      key={c.title}
-                      className="rounded-xl border border-[#EFECE4] bg-[#FDFCF9] p-2.5 text-center transition hover:border-[#C2A477]/60 sm:rounded-2xl sm:p-4"
-                    >
-                      <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#C2A477]/15 text-[#A9885C] sm:h-10 sm:w-10">
-                        <TrustIcon name={c.icon} size={16} />
+              <div className="flex h-full flex-col justify-between rounded-[1.5rem] border border-[#E2DDD2] bg-[#EFECE4] p-5 sm:rounded-[1.75rem] sm:p-7 lg:col-span-6">
+                <div>
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#1F3825] shadow-sm sm:h-11 sm:w-11 sm:rounded-2xl">
+                      <Users size={18} />
+                    </span>
+                    <h3 className="text-[15px] font-extrabold text-[#162419] sm:text-lg">
+                      بخش‌های کاملاً مجزای آقایان و بانوان
+                    </h3>
+                  </div>
+                  <p className="mt-2.5 text-[12px] leading-[1.95] text-[#526155] sm:mt-3 sm:text-[13.5px] sm:leading-7">
+                    سالن در فضایی ثابت و مشخص در تهرانپارس فعالیت می‌کند؛
+                    اتاق‌ها، ورودی و تیم هر بخش کاملاً جدا، امن و بهداشتی است تا
+                    در تمام طول جلسه با آرامش کامل استراحت کنید.
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3.5">
+                    <div className="rounded-2xl border border-[#E2DDD2] bg-white p-3.5 sm:p-4">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFECE4] text-[#A9885C]">
+                        <Flower2 size={17} />
                       </span>
-                      <div className="mt-2 text-[10.5px] font-extrabold leading-4 text-[#162419] sm:text-[13px] sm:leading-5">
-                        {c.title}
+                      <div className="mt-2.5 text-[12.5px] font-extrabold text-[#1F3825] sm:text-sm">
+                        بخش بانوان
                       </div>
-                      <div className="mt-1 hidden text-[10.5px] leading-4 text-[#526155] sm:block">
-                        {c.sub}
+                      <div className="mt-1 text-[10.5px] leading-5 text-[#526155] sm:text-xs">
+                        ماسور مجرب خانم در فضای اختصاصی و آرام
                       </div>
                     </div>
-                  ))}
+                    <div className="rounded-2xl border border-[#E2DDD2] bg-white p-3.5 sm:p-4">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFECE4] text-[#60755C]">
+                        <Leaf size={17} />
+                      </span>
+                      <div className="mt-2.5 text-[12.5px] font-extrabold text-[#1F3825] sm:text-sm">
+                        بخش آقایان
+                      </div>
+                      <div className="mt-1 text-[10.5px] leading-5 text-[#526155] sm:text-xs">
+                        ماسور حرفه‌ای آقا با اتاق‌ها و تجهیزات مجزا
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              <div className="h-full rounded-[1.5rem] border border-[#E2DDD2] bg-[#EFECE4] p-5 sm:rounded-[1.75rem] sm:p-7 md:col-span-2">
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#1F3825] shadow-sm sm:h-11 sm:w-11 sm:rounded-2xl">
-                    <Users size={18} />
-                  </span>
-                  <h3 className="text-[15px] font-extrabold text-[#162419] sm:text-lg">
-                    بخش‌های کاملاً مجزای آقایان و بانوان
-                  </h3>
-                </div>
-                <p className="mt-2.5 text-[12px] leading-[1.95] text-[#526155] sm:mt-3 sm:text-[13px] sm:leading-7">
-                  سالن در فضایی ثابت و مشخص در تهرانپارس فعالیت می‌کند؛ اتاق‌ها،
-                  ورودی و تیم هر بخش کاملاً جدا، امن و بهداشتی است.
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#1F3825] sm:px-4 sm:py-2 sm:text-xs">
-                    <Flower2 size={13} className="text-[#A9885C]" />
-                    بانوان — ماسور خانم
-                  </span>
-                  <span className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#1F3825] sm:px-4 sm:py-2 sm:text-xs">
-                    <Leaf size={13} className="text-[#A9885C]" />
-                    آقایان — ماسور آقا
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[10.5px] text-[#526155] sm:mr-2 sm:text-xs">
-                    <Lock size={12} className="text-[#60755C]" />
-                    حفظ کامل حریم خصوصی و پک بهداشتی یک‌بارمصرف
-                  </span>
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#D8D2C2] bg-white/80 px-3.5 py-2.5 text-[10.5px] font-bold text-[#1F3825] sm:mt-6 sm:px-4 sm:py-3 sm:text-xs">
+                  <Lock size={14} className="shrink-0 text-[#60755C]" />
+                  حفظ کامل حریم خصوصی، حوله ضدعفونی‌شده و پک بهداشتی یک‌بارمصرف
                 </div>
               </div>
             </div>

@@ -59,6 +59,9 @@ export function FloatingContact() {
 
   const hideOnMobile = hiddenOnMobileHero || hiddenOnMobileBooking;
 
+  // در صفحه آزمایشگاه مقایسه طرح‌ها نمایش داده نشود تا مزاحم نوار انتخاب نسخه‌ها نباشد
+  if (pathname === "/hero-lab") return null;
+
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "سلام، از سایت انرژی ماساژ پیام می‌دهم؛ برای مشاوره یا رزرو نوبت ماساژ راهنمایی می‌خواستم."
   )}`;

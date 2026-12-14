@@ -54,7 +54,7 @@ export const SITE_IMAGES = {
   tokSen: "/images/tok-sen-real.jpg",
   spaLounge: "/images/reception-real.jpg",
   cuppingReal: "/images/cupping-real.jpg",
-  swedishReal: "/images/swedish-massage-real.jpg",
+  swedishReal: "/images/swedish-massage-editorial.jpg",
   naturalOilsArticle: "/images/natural-oils-article.jpg",
 } as const;
 

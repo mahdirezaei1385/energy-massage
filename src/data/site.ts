@@ -54,6 +54,7 @@ export const SITE_IMAGES = {
   tokSen: "/images/tok-sen-real.jpg",
   spaLounge: "/images/reception-real.jpg",
   cuppingReal: "/images/cupping-real.jpg",
+  swedishReal: "/images/swedish-massage-real.jpg",
 } as const;
 
 export const SALON_GALLERY = [

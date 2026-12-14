@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Clock, Droplets, Info, Phone, Plus } from "lucide-react";
+import { ArrowLeft, Clock, Info, Phone, Plus } from "lucide-react";
 import { CATEGORIES, SERVICES, type CategoryId } from "@/data/services";
 import { PHONES } from "@/data/site";
 import { faNum } from "@/lib/format";
@@ -63,12 +63,6 @@ export function ServicesShowcase() {
           ))}
         </div>
       </div>
-
-      <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[10.5px] leading-5 text-[#526155] sm:gap-2 sm:text-xs">
-        <Droplets size={13} className="shrink-0 text-[#C2A477]" />
-        همه جلسات با روغن‌های اختصاصی انرژی ماساژ و پک بهداشتی یک‌بارمصرف ارائه
-        می‌شوند.
-      </p>
 
       {/* همه ۲۲ خدمت در HTML اولیه رندر می‌شوند تا گوگل و هوش مصنوعی تمام خدمات و تعرفه‌ها را کامل ایندکس کنند */}
       {CATEGORIES.map((cat) => {
